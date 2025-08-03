@@ -1,6 +1,6 @@
-import { ApiProperty } from "@nestjs/swagger";
-import { CreateCatDto } from "./create-cat.dto";
-import { IsString } from "class-validator";
+import { ApiProperty } from '@nestjs/swagger';
+import { CreateCatDto } from './create-cat.dto';
+import { IsString } from 'class-validator';
 
 export class CatDto extends CreateCatDto {
   @ApiProperty({

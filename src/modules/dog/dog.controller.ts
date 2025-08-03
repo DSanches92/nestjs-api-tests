@@ -1,8 +1,24 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
 import { DogService } from './dog.service';
 import { CreateDogDto } from './dtos/create-dog.dto';
 import { UpdateDogDto } from './dtos/update-dog.dto';
-import { ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation } from '@nestjs/swagger';
+import {
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+} from '@nestjs/swagger';
 import { DogDto } from './dtos/dog.dto';
 
 @Controller('dog')
@@ -11,12 +27,16 @@ export class DogController {
 
   @Post()
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Criar um novo cachorro', description: 'Rota responsável pela regra de criação de um novo cachorro dento do sistema.' })
+  @ApiOperation({
+    summary: 'Criar um novo cachorro',
+    description:
+      'Rota responsável pela regra de criação de um novo cachorro dento do sistema.',
+  })
   @ApiCreatedResponse({ description: 'Cachorro criado', type: DogDto })
   create(@Body() createDogDto: CreateDogDto) {
     return this.dogService.create(createDogDto);
   }
-  
+
   @Get()
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Lista todos os cachorros' })
@@ -36,7 +56,10 @@ export class DogController {
 
   @Patch(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Atualiza um cachorro', description: 'Atualiza o cachorro enviado por parâmetro' })
+  @ApiOperation({
+    summary: 'Atualiza um cachorro',
+    description: 'Atualiza o cachorro enviado por parâmetro',
+  })
   @ApiNoContentResponse({ description: 'Cachorro atualizado' })
   @ApiNotFoundResponse({ description: 'Cachorro não encontrado' })
   update(@Param('id') id: string, @Body() updateDogDto: UpdateDogDto) {
@@ -45,7 +68,10 @@ export class DogController {
 
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
-  @ApiOperation({ summary: 'Deleta um cachorro', description: 'Deleta o cachorro enviado por parâmetro' })
+  @ApiOperation({
+    summary: 'Deleta um cachorro',
+    description: 'Deleta o cachorro enviado por parâmetro',
+  })
   @ApiNoContentResponse({ description: 'Cachorro deletado' })
   @ApiNotFoundResponse({ description: 'Cachorro não encontrado' })
   remove(@Param('id') id: string) {

@@ -1,8 +1,25 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  HttpCode,
+  HttpStatus,
+} from '@nestjs/common';
 import { CatService } from './cat.service';
 import { CreateCatDto } from './dtos/create-cat.dto';
 import { UpdateCatDto } from './dtos/update-cat.dto';
-import { ApiCreatedResponse, ApiNoContentResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import {
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiNotFoundResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from '@nestjs/swagger';
 import { CatDto } from './dtos/cat.dto';
 
 @ApiTags('Gatos')
@@ -12,7 +29,11 @@ export class CatController {
 
   @Post()
   @HttpCode(HttpStatus.CREATED)
-  @ApiOperation({ summary: 'Criar um novo gato', description: 'Rota responsável pela regra de criação de um novo Gato dento do sistema.' })
+  @ApiOperation({
+    summary: 'Criar um novo gato',
+    description:
+      'Rota responsável pela regra de criação de um novo Gato dento do sistema.',
+  })
   @ApiCreatedResponse({ description: 'Gato criado', type: CatDto })
   create(@Body() createCatDto: CreateCatDto) {
     return this.catService.create(createCatDto);
